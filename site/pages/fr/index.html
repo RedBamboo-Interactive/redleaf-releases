@@ -974,8 +974,8 @@
       <h2 id="download-title">Installer RedLeaf.</h2>
       <p>Le programme d'installation installe la suite, prépare l'espace de travail des agents et vous guide pour votre compte et votre premier fournisseur d'IA. Cela prend quelques minutes.</p>
       <ol class="install-steps">
-        <li><span>01</span><div><h3>Lancez l'installateur</h3><p>Sous Windows, RedLeaf Setup. Sous Linux, l'installation en une ligne dans un terminal, avec votre propre compte.</p></div></li>
-        <li><span>02</span><div><h3>Autorisez le système de fichiers des agents</h3><p>Windows demande une seule fois l'autorisation d'un administrateur pour installer WinFsp. Linux utilise FUSE 3, que vous installez au préalable.</p></div></li>
+        <li><span>01</span><div><h3>Choisissez votre installateur</h3><p>Les installateurs pour ordinateur s'exécutent sur votre poste. Pour un serveur, préparez son adresse et lancez la commande en SSH.</p></div></li>
+        <li><span>02</span><div><h3>Autorisez le système de fichiers des agents</h3><p>Sur un bureau Linux, installez FUSE 3 au préalable. La commande pour serveur installe FUSE 3 pour vous. L'installateur Windows ajoute le système de fichiers des agents.</p></div></li>
         <li><span>03</span><div><h3>Créez le compte propriétaire local</h3><p>Votre compte RedLeaf et l'espace de travail des agents restent sur cette machine.</p></div></li>
         <li><span>04</span><div><h3>Connectez un fournisseur d'IA</h3><p>Choisissez un fournisseur, terminez sa connexion, et ouvrez votre première discussion avec Nova.</p></div></li>
       </ol>
@@ -983,11 +983,13 @@
 
     <aside class="release-card" aria-label="Version actuelle de RedLeaf">
       <div class="release-card-head"><span class="release-dot"></span><p>Préversion <span data-platform-label>Windows</span></p></div>
-      <div class="platform-switch" role="tablist" aria-label="Plateforme">
-        <button type="button" role="tab" id="platform-windows" aria-controls="panel-windows" aria-selected="true" data-platform="windows">{{icon:windows-logo}}Windows</button>
-        <button type="button" role="tab" id="platform-linux" aria-controls="panel-linux" aria-selected="false" data-platform="linux">{{icon:linux-logo}}Linux</button>
+      <div class="platform-switch" role="tablist" aria-label="Où installez-vous RedLeaf ?">
+        <button type="button" role="tab" id="platform-windows" aria-controls="panel-windows" aria-selected="true" data-platform="windows">{{icon:windows-logo}}PC Windows</button>
+        <button type="button" role="tab" id="platform-linux" aria-controls="panel-linux" aria-selected="false" data-platform="linux">{{icon:linux-logo}}Bureau Linux</button>
+        <button type="button" role="tab" id="platform-server" aria-controls="panel-server" aria-selected="false" data-platform="server">Serveur Linux ou VPS</button>
       </div>
       <div class="platform-panel" id="panel-windows" role="tabpanel" aria-labelledby="platform-windows" data-panel="windows">
+        <p class="command-label">Téléchargez et lancez RedLeaf Setup. Si Windows le demande, autorisez l’installation de WinFsp pour votre espace de travail.</p>
         <a class="download-button is-loading" id="download-button" aria-disabled="true">
           <span><b id="download-label">Recherche de la dernière version…</b><small>Windows x64</small></span>
           <em id="download-meta">Windows x64</em>
@@ -999,7 +1001,7 @@
         <div class="trust-note">{{icon:shield-check}}<p><strong>Préversion Nightly.</strong> SmartScreen peut afficher « Éditeur inconnu » tant que la signature Windows est en attente. Choisissez Informations complémentaires, puis Exécuter quand même.</p></div>
       </div>
       <div class="platform-panel" id="panel-linux" role="tabpanel" aria-labelledby="platform-linux" data-panel="linux" hidden>
-        <p class="command-label">Installez depuis un terminal, avec votre propre compte (pas avec sudo) :</p>
+        <p class="command-label">Depuis un terminal, lancez la commande suivante avec votre compte habituel.</p>
         <div class="command"><code id="linux-command">Recherche de la dernière version…</code><button class="copy-button" id="linux-copy" type="button" disabled>Copier</button></div>
         <a class="download-button is-loading" id="linux-download" aria-disabled="true">
           <span><b id="linux-label">Recherche de la dernière version…</b><small>Linux x64 · .tar.gz</small></span>
@@ -1011,6 +1013,18 @@
         <code class="hash" id="linux-hash" hidden></code>
         <div class="trust-note">{{icon:shield-check}}<p><strong>Avant d'installer.</strong> RedLeaf a besoin de FUSE 3 pour votre dossier <code>~/Leaf</code> : <code>sudo dnf install fuse3</code> sur Fedora, <code>sudo apt install fuse3</code> sur Debian et Ubuntu. Il fonctionne avec SELinux en mode enforcing ; il n'y a rien à réétiqueter ni à désactiver. Il s'installe dans votre dossier personnel et vérifie le lanceur d'après l'enregistrement de version signé avant de l'exécuter.</p></div>
       </div>
+      <div class="platform-panel" id="panel-server" role="tabpanel" aria-labelledby="platform-server" data-panel="server" hidden>
+        <p class="command-label">Utilisez un serveur Ubuntu 24.04 LTS (x64) neuf.</p>
+        <p>Il vous faut un nom de domaine que vous gérez, pour pouvoir le diriger vers le serveur.</p>
+        <ol>
+          <li>Créez un enregistrement A pour votre nom, par exemple <code>leaf.example.com</code>, vers l'adresse IPv4 publique du serveur. Ajoutez un enregistrement AAAA si le serveur accepte aussi les connexions IPv6 publiques.</li>
+          <li>Connectez-vous en SSH avec un compte qui peut utiliser <code>sudo</code>. Dans le pare-feu de votre hébergeur, autorisez SSH et les connexions entrantes sur les ports TCP 80 et 443.</li>
+          <li>Copiez la commande, remplacez <code>leaf.example.com</code> par le nom de votre serveur et lancez-la dans ce terminal SSH.</li>
+        </ol>
+        <div class="command"><code id="server-command">Recherche de l'installateur pour serveur…</code><button class="copy-button" id="server-copy" type="button" disabled>Copier</button></div>
+        <p>Si l’installation s’interrompt, corrigez le problème signalé, puis relancez la même commande.</p>
+        <p>La commande prépare le serveur, puis affiche un lien HTTPS et un code à usage unique dans votre terminal. Ouvrez le lien et saisissez le code pour créer le compte propriétaire. Gardez ce code pour vous.</p>
+      </div>
     </aside>
   </div>
 
@@ -1018,7 +1032,7 @@
     <h3>Configuration requise et dépendances</h3>
     <div class="requirement-list">
       <article><b>Windows x64 ou Linux x64</b><p>Linux est testé sur Fedora avec SELinux en mode enforcing.</p></article>
-      <article><b>FUSE 3 sous Linux</b><p>Fournit votre dossier <code>~/Leaf</code>. Installez d'abord le paquet <code>fuse3</code>.</p></article>
+      <article><b>FUSE 3 sous Linux</b><p>Fournit votre dossier <code>~/Leaf</code>. Installez <code>fuse3</code> avant d’utiliser la commande pour le bureau. La commande pour serveur l’installe pour vous.</p></article>
       <article><b>Autorisation administrateur sous Windows</b><p>Nécessaire une seule fois pour WinFsp, qui fournit les lecteurs des espaces de travail des agents.</p></article>
       <article><b>Un compte chez un fournisseur d'IA</b><p>Utilisez la procédure de connexion du fournisseur pris en charge que vous choisissez.</p></article>
       <article><b>Git</b><p>Nécessaire quand Code travaille sur des dépôts locaux : Git for Windows, ou le paquet git de votre distribution. RedLeaf n'installe pas Git.</p></article>

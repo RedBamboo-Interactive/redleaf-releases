@@ -366,7 +366,7 @@ img { max-width: 100%; }
 .release-card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 .release-card-head p { margin: 0; color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
 .release-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-bright); }
-.platform-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 16px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); }
+.platform-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-bottom: 16px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--canvas); }
 .platform-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 10px; border: 0; border-radius: 9px; color: var(--muted); background: transparent; cursor: pointer; font-size: .86rem; font-weight: 650; }
 .platform-switch button[aria-selected="true"] { color: var(--fg); background: var(--surface-2); box-shadow: 0 1px 0 var(--inset-hi) inset, 0 2px 8px rgba(0,0,0,.3); }
 .command-label { margin: 0 2px 8px; color: var(--muted); font-size: .8rem; }

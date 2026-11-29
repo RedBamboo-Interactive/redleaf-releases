@@ -75,17 +75,21 @@ const titleCase = (channel) => channel[0].toUpperCase() + channel.slice(1);
 const footerVersion = $("#footer-version");
 const footers = { windows: t("footerDefault"), linux: t("footerDefault") };
 let platform = detectPlatform();
+let loadServerInstaller;
+const platformTabs = $$("[data-platform]");
 
 function showPlatform(next) {
   platform = next;
-  $$("[data-platform]").forEach((tab) => {
+  platformTabs.forEach((tab) => {
     const selected = tab.dataset.platform === next;
     tab.setAttribute("aria-selected", String(selected));
     tab.tabIndex = selected ? 0 : -1;
   });
   $$("[data-panel]").forEach((panel) => { panel.hidden = panel.dataset.panel !== next; });
-  $$("[data-platform-label]").forEach((label) => { label.textContent = next === "linux" ? "Linux" : "Windows"; });
-  if (footerVersion) footerVersion.textContent = footers[next];
+  const labels = { windows: "Windows", linux: "Linux", server: t("serverPlatform") };
+  $$("[data-platform-label]").forEach((label) => { label.textContent = labels[next]; });
+  if (footerVersion) footerVersion.textContent = footers[next === "server" ? "linux" : next];
+  if (next === "server") loadServerInstaller?.();
 }
 
 function failDownload(button, label, meta, note, message) {
@@ -128,8 +132,11 @@ if ($("#download-button")) {
 
   // The Linux launcher ships as redleaf-linux-x64.tar.gz with install.sh in the same release; the
   // signed record names the launcher inside the archive, which install.sh checks before running it.
-  resolveRelease(feedRoots.linux).then(({ channel, release }) => {
-    if (release.targetPlatform?.operatingSystem !== "linux") throw new Error("The Linux feed names no Linux launcher.");
+  const linuxRelease = resolveRelease(feedRoots.linux).then((result) => {
+    if (result.release.targetPlatform?.operatingSystem !== "linux") throw new Error("The Linux feed names no Linux launcher.");
+    return result;
+  });
+  linuxRelease.then(({ channel, release }) => {
     const channelName = titleCase(channel);
     const releaseBase = release.artifact.url.slice(0, release.artifact.url.lastIndexOf("/"));
     lin.button.href = `${releaseBase}/redleaf-linux-x64.tar.gz`;
@@ -148,7 +155,7 @@ if ($("#download-button")) {
     lin.hash.textContent = `${release.artifact.sha256}  redleaf-launcher`;
     lin.toggle.hidden = false;
     footers.linux = t("footerLinux", { version: release.version, channel: channelName });
-    if (platform === "linux" && footerVersion) footerVersion.textContent = footers.linux;
+    if (platform !== "windows" && footerVersion) footerVersion.textContent = footers.linux;
   }).catch(() => {
     failDownload(lin.button, lin.label, lin.meta, lin.note, {
       label: t("linuxUnavailable"),
@@ -160,25 +167,51 @@ if ($("#download-button")) {
   wireHashToggle(win.toggle, win.hash);
   wireHashToggle(lin.toggle, lin.hash);
 
-  lin.copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(lin.command.textContent);
-      lin.copy.textContent = t("copied");
-    } catch {
-      window.getSelection().selectAllChildren(lin.command);
-      lin.copy.textContent = t("pressCopy");
-    }
-    setTimeout(() => { lin.copy.textContent = t("copy"); }, 2000);
-  });
+  const serverCommand = $("#server-command");
+  const serverCopy = $("#server-copy");
+  if (serverCommand && serverCopy) {
+    let serverLookup;
+    loadServerInstaller = () => {
+      if (serverLookup) return;
+      serverLookup = linuxRelease.then(async ({ release }) => {
+        const artifact = new URL(release.artifact.url);
+        const tag = /^\/RedBamboo-Interactive\/redleaf-releases\/releases\/download\/(redleaf-[a-f0-9]{64})\/[^/]+$/.exec(artifact.pathname)?.[1];
+        if (artifact.origin !== "https://github.com" || !tag) throw new Error("Invalid Linux release URL");
+        const expected = new URL("server.sh", artifact).href;
+        const listing = await fetchJson("https://api.github.com/repos/RedBamboo-Interactive/redleaf-releases/releases/tags/" + tag);
+        const available = listing.assets.some(asset => asset.name === "server.sh" && asset.browser_download_url === expected);
+        if (!available) throw new Error("Server installer unavailable");
+        serverCommand.textContent = "curl -fsSL --proto '=https' --proto-redir '=https' " + expected
+          + " | sudo bash -s -- --domain leaf.example.com";
+        serverCopy.disabled = false;
+      }).catch(() => { serverCommand.textContent = t("serverUnavailable"); });
+    };
+  }
+
+  for (const [button, command] of [[lin.copy, lin.command], [serverCopy, serverCommand]]) {
+    if (!button || !command) continue;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        button.textContent = t("copied");
+      } catch {
+        window.getSelection().selectAllChildren(command);
+        button.textContent = t("pressCopy");
+      }
+      setTimeout(() => { button.textContent = t("copy"); }, 2000);
+    });
+  }
 }
 
-$$("[data-platform]").forEach((tab) => {
+platformTabs.forEach((tab, index) => {
   tab.addEventListener("click", () => showPlatform(tab.dataset.platform));
   tab.addEventListener("keydown", (event) => {
     if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
-    showPlatform(platform === "linux" ? "windows" : "linux");
-    $(`[data-platform="${platform}"]`)?.focus();
+    const offset = event.key === "ArrowLeft" ? -1 : 1;
+    const next = platformTabs[(index + offset + platformTabs.length) % platformTabs.length];
+    showPlatform(next.dataset.platform);
+    next.focus();
   });
 });
 showPlatform(platform);
