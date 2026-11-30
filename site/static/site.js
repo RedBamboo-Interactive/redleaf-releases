@@ -574,10 +574,13 @@ class DemoSet {
 $$("[data-demo-set]").forEach((root) => new DemoSet(root));
 reducedMotion.addEventListener("change", () => window.location.reload());
 
-// On narrow screens the docs and cookbook sidebars become a horizontal strip: bring the current page into view.
+// The docs and cookbook sidebars scroll on their own when taller than the window, and become a horizontal
+// strip on narrow screens: either way, bring the current page into view.
 document.querySelectorAll(".doc-nav").forEach((nav) => {
   const active = nav.querySelector("a.active");
-  if (active && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+  if (!active) return;
+  if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = active.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+  if (nav.scrollHeight > nav.clientHeight) nav.scrollTop += active.getBoundingClientRect().top - nav.getBoundingClientRect().top - (nav.clientHeight - active.offsetHeight) / 2;
 });
 
 /* ───────────────────────── Language ─────────────────────────
