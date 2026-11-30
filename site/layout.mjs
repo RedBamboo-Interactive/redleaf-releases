@@ -44,6 +44,16 @@ export const videos = [
   { slug: "vertical-slice", number: "13", icon: "git-merge", tone: "teal", duration: "4:48", poster: "videos/13-vertical-slice.webp", youtube: "5bUTdR5bSWA" },
 ];
 
+/**
+ * Cookbook field guides: standalone videos outside the numbered series, watched in any order. Titles and
+ * summaries live in i18n.mjs under `fieldGuides`. Each has its own page at cookbook/field-guides/<slug>/ and
+ * appears in the sidebar after the videos. `code` is the studio's id for it; `youtube` works as for `videos`.
+ */
+export const fieldGuides = [
+  { slug: "magenta", code: "x1", icon: "cards", tone: "rose", duration: "5:56", poster: "videos/x1-magenta.webp", youtube: "tdEVC9pn6xE" },
+  { slug: "where-are-you", code: "x2", icon: "map-pin", tone: "teal", duration: "5:29", poster: "videos/x2-where-are-you.webp", youtube: "YFQzte8IBu8" },
+];
+
 /** Cookbook sections, in order. Their labels live in i18n.mjs under `cookbook.groups`. */
 export const recipeGroups = ["personal", "work"];
 
@@ -153,6 +163,8 @@ function cookbookNav(page, { t }) {
   <a class="doc-nav-home${page.slug === "" ? " active" : ""}" href="{{root}}cookbook/">${icon("book-open")}<span>${t.cookbook.overview}</span></a>
   <p>${t.cookbook.groups.videos}</p>
   ${videos.filter((v) => v.poster).map((v) => `<a href="{{root}}cookbook/videos/${v.slug}/"${page.slug === `videos/${v.slug}` ? ' class="active" aria-current="page"' : ""}><span class="tone tone-${v.tone} video-tone">${icon(v.icon)}<span class="play-badge">${icon("play-fill")}</span></span><span><b>${t.videos[v.slug].title}</b><small>${t.cookbook.episode} ${v.number} · ${v.duration}</small></span></a>`).join("\n  ")}
+  <p>${t.cookbook.groups.fieldGuides}</p>
+  ${fieldGuides.map((g) => `<a href="{{root}}cookbook/field-guides/${g.slug}/"${page.slug === `field-guides/${g.slug}` ? ' class="active" aria-current="page"' : ""}><span class="tone tone-${g.tone} video-tone">${icon(g.icon)}<span class="play-badge">${icon("play-fill")}</span></span><span><b>${t.fieldGuides[g.slug].title}</b><small>${t.cookbook.fieldGuide} · ${g.duration}</small></span></a>`).join("\n  ")}
   ${recipeGroups.map((group) => `<p>${t.cookbook.groups[group]}</p>
   ${recipes.filter((r) => r.group === group).map((r) => `<a href="{{root}}cookbook/${r.slug}/"${r.slug === page.slug ? ' class="active" aria-current="page"' : ""}><span class="tone tone-${r.tone}">${icon(r.icon)}</span><span><b>${t.recipes[r.slug].title}</b><small>${t.recipes[r.slug].headline}</small></span></a>`).join("\n  ")}`).join("\n  ")}
 </nav>`;
@@ -169,11 +181,13 @@ function recipePager(slug, { t }) {
 </nav>`;
 }
 
-/** A video's click-to-load player, placed with {{video:slug}}. site.js swaps in YouTube on click. */
+/** A video's click-to-load player, placed with {{video:slug}} (an episode or a field guide). site.js swaps in YouTube on click. */
 export function videoPlayer({ t }, slug) {
-  const v = videos.find((x) => x.slug === slug);
+  const episode = videos.find((x) => x.slug === slug);
+  const v = episode ?? fieldGuides.find((x) => x.slug === slug);
   if (!v?.poster) throw new Error(`No published video "${slug}" for {{video:${slug}}}`);
-  return `<button type="button" class="video-player" data-youtube="${v.youtube}" data-title="${escapeAttr(t.videos[slug].title)}" aria-label="${t.cookbook.play}" disabled>`
+  const title = (episode ? t.videos : t.fieldGuides)[slug].title;
+  return `<button type="button" class="video-player" data-youtube="${v.youtube}" data-title="${escapeAttr(title)}" aria-label="${t.cookbook.play}" disabled>`
     + `<img src="{{site}}${v.poster}" alt="" width="1280" height="720" /><span class="video-play">${icon("play-fill")}</span><span class="video-soon">${t.cookbook.soon}</span></button>`;
 }
 
@@ -187,6 +201,17 @@ export function videoSeries({ t }) {
       ? `<li><a class="video-card" href="{{root}}cookbook/videos/${v.slug}/"><span class="video-thumb"><img src="{{site}}${v.poster}" alt="" width="1280" height="720" loading="lazy" /><span class="video-num">${v.number}</span><span class="video-dur">${v.duration}</span>${i === 0 ? `<span class="video-start">${t.cookbook.startHere}</span>` : ""}</span><b>${t.videos[v.slug].title}</b><p>${t.videos[v.slug].summary}</p></a></li>`
       : `<li><div class="video-card soon"><span class="video-thumb"><span class="video-num">${v.number}</span><span class="video-dur">${t.cookbook.soon}</span></span><b>${t.videos[v.slug].title}</b></div></li>`).join("\n    ")}
   </ol>
+</section>`;
+}
+
+/** The cookbook overview's field guides block, placed with {{field-guides}}: standalone videos, in any order. */
+export function fieldGuideCards({ t }) {
+  return `<section class="video-series field-guides" aria-labelledby="field-guides-title">
+  <h2 class="recipe-group" id="field-guides-title">${t.cookbook.groups.fieldGuides}</h2>
+  <p class="video-intro">${t.cookbook.fieldGuidesIntro}</p>
+  <ul class="video-grid">
+    ${fieldGuides.map((g) => `<li><a class="video-card" href="{{root}}cookbook/field-guides/${g.slug}/"><span class="video-thumb"><img src="{{site}}${g.poster}" alt="" width="1280" height="720" loading="lazy" /><span class="video-num">${t.cookbook.fieldGuide}</span><span class="video-dur">${g.duration}</span></span><b>${t.fieldGuides[g.slug].title}</b><p>${t.fieldGuides[g.slug].summary}</p></a></li>`).join("\n    ")}
+  </ul>
 </section>`;
 }
 
