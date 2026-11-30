@@ -1,0 +1,21 @@
+{
+  "payload": {
+    "componentId": "spriteforge",
+    "candidateId": "redleaf-6e0aea743b662397d3ee81e2e8f0ca9bc440ffad91ea8579230600e688e5a617",
+    "version": "0.1.2",
+    "platform": "windows",
+    "producerSha256": "1190295b1f7011b296b118dd978ab4f21142ebf72412ed6899452604f8754a54",
+    "recordSha256": "d566a98a81a9d71d8f8521022eb040578e66f02d6a39d3deaf646be43c576d57",
+    "artifactUrl": "https://github.com/RedBamboo-Interactive/redleaf-releases/releases/download/redleaf-6e0aea743b662397d3ee81e2e8f0ca9bc440ffad91ea8579230600e688e5a617/spriteforge-0.1.2.leafpkg",
+    "withdrawnAt": "2026-11-30T18:37:39.7610403+00:00",
+    "reason": "localOnly",
+    "assetUrls": [
+      "https://github.com/RedBamboo-Interactive/redleaf-releases/releases/download/redleaf-6e0aea743b662397d3ee81e2e8f0ca9bc440ffad91ea8579230600e688e5a617/spriteforge-0.1.2.leafpkg"
+    ]
+  },
+  "signature": {
+    "algorithm": "ed25519",
+    "keyId": "redleaf-release-2026-08-12-primary",
+    "value": "gYnlHouPeOpCMgxHxDe9RypkuGX8e26N7qNk/5AnWXAoqcSgvOnKQ/j7Q7KwPiBkKNN3LZIZkagf\u002Bg5184QZAw=="
+  }
+}

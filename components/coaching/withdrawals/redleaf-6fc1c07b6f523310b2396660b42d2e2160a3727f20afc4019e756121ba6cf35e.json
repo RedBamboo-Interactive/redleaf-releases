@@ -1,0 +1,21 @@
+{
+  "payload": {
+    "componentId": "coaching",
+    "candidateId": "redleaf-6fc1c07b6f523310b2396660b42d2e2160a3727f20afc4019e756121ba6cf35e",
+    "version": "0.1.1",
+    "platform": "windows",
+    "producerSha256": "f1cce4831cb0bac2c2418dfe465c664628c90fb8e3c5c16bda1940f384f6ea2c",
+    "recordSha256": "908aba44e10ee356416f60aa43c7ea270ebe908b96224d93903377f12713c9ba",
+    "artifactUrl": "https://github.com/RedBamboo-Interactive/redleaf-releases/releases/download/redleaf-6fc1c07b6f523310b2396660b42d2e2160a3727f20afc4019e756121ba6cf35e/coaching-0.1.1.leafpkg",
+    "withdrawnAt": "2026-11-30T18:37:39.7610403+00:00",
+    "reason": "localOnly",
+    "assetUrls": [
+      "https://github.com/RedBamboo-Interactive/redleaf-releases/releases/download/redleaf-6fc1c07b6f523310b2396660b42d2e2160a3727f20afc4019e756121ba6cf35e/coaching-0.1.1.leafpkg"
+    ]
+  },
+  "signature": {
+    "algorithm": "ed25519",
+    "keyId": "redleaf-release-2026-08-12-primary",
+    "value": "qgQBHxLTH4LiaIpwi/28rVyPb3\u002BnGekXftOE9WlXNlMfM9qQWliE/AKh1ZMxzyGrEgPMmsYVwuXMzsoCzI/5Dg=="
+  }
+}
