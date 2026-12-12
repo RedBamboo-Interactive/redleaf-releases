@@ -52,6 +52,7 @@ export const videos = [
 export const fieldGuides = [
   { slug: "magenta", code: "x1", icon: "cards", tone: "rose", duration: "5:56", poster: "videos/x1-magenta.webp", youtube: "tdEVC9pn6xE" },
   { slug: "where-are-you", code: "x2", icon: "map-pin", tone: "teal", duration: "5:29", poster: "videos/x2-where-are-you.webp", youtube: "YFQzte8IBu8" },
+  { slug: "one-or-many", code: "x3", icon: "users-three", tone: "amber", duration: "4:46", poster: "videos/x3-one-or-many.webp", youtube: "82_HVzRHr5o" },
 ];
 
 /** Cookbook sections, in order. Their labels live in i18n.mjs under `cookbook.groups`. */
