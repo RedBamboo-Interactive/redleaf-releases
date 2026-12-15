@@ -1,0 +1,61 @@
+<!--page {"title": "Où ça tourne ? · Guide hors série RedLeaf", "description": "Un guide hors série RedLeaf : le serveur, les nœuds et les appareils. Où tourne chaque travail, où vivent vos données, ce qui est chiffré, et comment ajouter votre propre nœud.", "layout": "doc", "section": "cookbook", "slug": "field-guides/where-does-it-run"}-->
+<header class="cookbook-hero">
+  <p class="eyebrow">Guide hors série · 4:14 · en anglais</p>
+  <h1>Où ça tourne ?</h1>
+  <p class="doc-lede">Onze heures du soir à Zurich : l’ordinateur portable se referme, le PC sous le bureau se met en veille. Le lendemain matin, le courrier a été lu et les vérifications de la nuit ont tourné. Alors, où tout cela s’est-il passé ? Les trois sortes de machines de Leaf, le serveur, les nœuds et les appareils, et qui se connecte à qui ; où tourne chaque travail, où vivent vos données et ce qui est chiffré ; comment ajouter votre propre nœud, et quand ça vaut la peine.</p>
+</header>
+<div class="video-page">
+{{video:where-does-it-run}}
+</div>
+<div class="prose">
+  <div class="callout">{{icon:book-open}}<p><strong>Pour aller plus loin.</strong> <a href="{{root}}docs/install-linux/">Installer sur Linux</a> explique comment mettre en place un serveur Leaf, et <a href="{{root}}docs/remote-access/">Accès à distance</a> comment vos appareils le joignent de partout. L’appairage montré dans la vidéo est un aperçu du parcours que nous construisons.</p></div>
+  <h2>Transcription</h2>
+  <div class="transcript">
+  <h3>Introduction</h3>
+  <p>Onze heures du soir, dans un appartement à Zurich. L’ordinateur portable se referme. Le gros PC sous le bureau se met en veille.</p>
+  <p>Et pourtant, le lendemain matin, le courrier a été lu, les vérifications de la nuit ont tourné, et une note vous attend.</p>
+  <p>Rien n’était allumé à la maison. Alors, où tout cela s’est-il passé ?</p>
+  <h3>Trois sortes de machines</h3>
+  <p>Leaf a trois sortes de machines, et chacune a un seul rôle.</p>
+  <p>La première, c’est le serveur. Il garde votre compte, vos agents, vos discussions et votre mémoire. Il n’y en a qu’un.</p>
+  <p>Ici, c’est un petit ordinateur loué dans un datacenter, et il ne dort jamais.</p>
+  <p>La deuxième sorte, c’est un nœud : une machine à qui le serveur envoie du travail. Votre PC avec sa carte graphique, un NAS, un vieux portable. Un nœud fait le travail, mais il ne garde aucun compte.</p>
+  <p>Et le serveur est aussi un nœud. Le premier, le nœud zéro.</p>
+  <p>La troisième sorte, c’est un appareil : là où vous utilisez Leaf. Un navigateur, l’application, votre téléphone. Si vous connaissez le mot client, c’est ça. Un appareil demande et affiche. Il ne fait rien tourner pour Leaf.</p>
+  <p>Une même machine peut porter deux casquettes. Quand vous m’écrivez depuis votre PC, c’est un appareil. Quand le serveur lui envoie une image à dessiner, c’est un nœud.</p>
+  <h3>Votre téléphone</h3>
+  <p>Dans le tram, vous me demandez quelque chose depuis votre téléphone.</p>
+  <p>Il parle au serveur, pas à votre appartement. Votre PC peut être éteint, et je réponds quand même.</p>
+  <h3>Qui se connecte à qui</h3>
+  <p>Les appareils contactent le serveur. Les nœuds aussi contactent le serveur.</p>
+  <p>Rien de Leaf n’entre chez vous. Aucun port à ouvrir sur votre routeur.</p>
+  <h3>Où tourne le travail</h3>
+  <p>Pour chaque travail, trois questions : qui réfléchit, où ça tourne, où c’est gardé.</p>
+  <p>Une session de code avec Claude ou Codex : le modèle réfléchit dans le cloud. Le programme qui le pilote tourne sur un nœud. La conversation est gardée sur le serveur.</p>
+  <p>Une image est dessinée sur la carte graphique de votre PC, et le serveur la catalogue.</p>
+  <p>La musique et certaines voix viennent de services cloud. Les voix locales restent sur votre PC.</p>
+  <h3>Où vivent vos données</h3>
+  <p>Votre base de données vit sur le serveur : compte, agents, discussions, mémoire, et le catalogue de chaque image.</p>
+  <p>Les images elles-mêmes peuvent rester à la maison. Quand vous en ouvrez une, votre PC l’envoie par sa ligne.</p>
+  <h3>Ce qui est chiffré</h3>
+  <p>La ligne entre le serveur et chaque nœud est chiffrée de bout en bout. Ce qui se trouve au milieu ne voit que du bruit.</p>
+  <p>Vos appareils joignent le serveur en HTTPS, et vos clés et jetons sont chiffrés là où ils sont stockés.</p>
+  <p>Les fichiers posés sur un disque, c’est l’affaire du disque : le chiffrement sur votre serveur, BitLocker sur votre PC.</p>
+  <h3>La mise en place</h3>
+  <p>Ajouter un nœud, c’est simple.</p>
+  <p>Installez Leaf Node sur la nouvelle machine. Elle affiche un code court, et un QR code.</p>
+  <p>Scannez-le avec votre téléphone, ou tapez le code dans Nodes.</p>
+  <p>Les deux côtés affichent la même empreinte. Si elles correspondent, confirmez : c’est mon nœud. Vous seul pouvez le faire, jamais un agent.</p>
+  <p>Machine perdue ? Révoquez-la, et elle disparaît pour de bon.</p>
+  <h3>À l’usage</h3>
+  <p>Quand vous lancez une discussion, il y a un petit choix : Run on, où ça tourne.</p>
+  <p>La discussion démarre sur votre machine par défaut. Choisissez-en une autre, et elle tourne là-bas.</p>
+  <h3>Quand ça vaut la peine</h3>
+  <p>Avez-vous besoin de nœuds ? Pas toujours. Un seul ordinateur qui fait tout, c’est un bon début.</p>
+  <p>Ajoutez un nœud quand vous voulez que Leaf reste éveillé pendant que votre PC dort, ou quand la puissance est à la maison et que le serveur est petit.</p>
+  <p>Et n’ajoutez que des machines de confiance : vos agents travaillent dessus.</p>
+  <h3>Conclusion</h3>
+  <p>Votre Leaf vit sur le serveur. Le travail se fait là où vous le choisissez.</p>
+  <p>Ouvrez Nodes, et regardez ce qui s’y trouve déjà.</p>
+  </div>
+</div>

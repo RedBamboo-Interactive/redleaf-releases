@@ -1,0 +1,61 @@
+<!--page {"title": "Where does it run? · RedLeaf Cookbook field guide", "description": "A RedLeaf Cookbook field guide: the server, nodes and devices. Where each job runs, where your data lives, what’s encrypted, and how to add a node of your own.", "layout": "doc", "section": "cookbook", "slug": "field-guides/where-does-it-run"}-->
+<header class="cookbook-hero">
+  <p class="eyebrow">Field guide · 4:14</p>
+  <h1>Where does it run?</h1>
+  <p class="doc-lede">Eleven at night in Zurich: the laptop closes, the PC under the desk goes to sleep. By morning the mail was read and the night’s checks ran. So where did all that happen? The three kinds of machine in Leaf, the server, nodes and devices, and who connects to whom; where each job runs, where your data lives and what’s encrypted; how to add a node of your own, and when it’s worth it.</p>
+</header>
+<div class="video-page">
+{{video:where-does-it-run}}
+</div>
+<div class="prose">
+  <div class="callout">{{icon:book-open}}<p><strong>Go further.</strong> <a href="{{root}}docs/install-linux/">Install on Linux</a> covers setting up a Leaf server, and <a href="{{root}}docs/remote-access/">Remote access</a> explains how your devices reach it from anywhere. The pairing shown in the video is a preview of the flow we’re building.</p></div>
+  <h2>Transcript</h2>
+  <div class="transcript">
+  <h3>Opening</h3>
+  <p>Eleven at night, in a flat in Zurich. The laptop closes. The big PC under the desk goes to sleep.</p>
+  <p>And yet, the next morning, the mail was read, the night's checks ran, and a note is waiting.</p>
+  <p>Nothing at home was awake. So where did all that happen?</p>
+  <h3>Three kinds of machine</h3>
+  <p>Leaf has three kinds of machine, and each one has one job.</p>
+  <p>The first is the server. It holds your account, your agents, your discussions and your memory. There is only one.</p>
+  <p>Here, it's a small rented computer in a datacenter, and it never sleeps.</p>
+  <p>The second kind is a node: a machine the server sends work to. Your PC with its graphics card, a NAS, an old laptop. A node does the work, but it holds no account.</p>
+  <p>And the server is a node too. The first one, node zero.</p>
+  <p>The third kind is a device: where you use Leaf. A browser, the app, your phone. If you know the word client, that's it. A device asks and shows. It runs nothing for Leaf.</p>
+  <p>One machine can wear two hats. When you type to me at your PC, it's a device. When the server sends it an image to draw, it's a node.</p>
+  <h3>Your phone</h3>
+  <p>On the tram, you ask me something from your phone.</p>
+  <p>It talks to the server, not to your flat. Your PC can be off, and I still answer.</p>
+  <h3>Who connects to whom</h3>
+  <p>Devices reach out to the server. Nodes reach out to the server too.</p>
+  <p>Nothing from Leaf reaches into your home. No port to open on your router.</p>
+  <h3>Where the work runs</h3>
+  <p>For every job, three questions: who thinks, where it runs, where it's kept.</p>
+  <p>A coding session with Claude or Codex: the model thinks in the cloud. The program that drives it runs on a node. The conversation is kept on the server.</p>
+  <p>An image is drawn on your PC's graphics card, and the server catalogues it.</p>
+  <p>Music and some voices come from cloud services. Local voices stay on your PC.</p>
+  <h3>Where your data lives</h3>
+  <p>Your database lives on the server: account, agents, discussions, memory, and the catalogue of every picture.</p>
+  <p>The pictures themselves can stay at home. When you open one, your PC sends it over its line.</p>
+  <h3>What's encrypted</h3>
+  <p>The line between the server and each node is encrypted end to end. Anything in the middle only sees noise.</p>
+  <p>Your devices reach the server over HTTPS, and your keys and tokens are encrypted where they're stored.</p>
+  <p>Files sitting on a disk are the disk's job: encryption on your server, BitLocker on your PC.</p>
+  <h3>Setting it up</h3>
+  <p>Adding a node is simple.</p>
+  <p>Install Leaf Node on the new machine. It shows a short code, and a QR code.</p>
+  <p>Scan it with your phone, or type the code in Nodes.</p>
+  <p>Both sides show the same fingerprint. If they match, confirm: this is my node. Only you can do that, never an agent.</p>
+  <p>Lost the machine? Revoke it, and it's gone for good.</p>
+  <h3>Using it</h3>
+  <p>When you start a discussion, there's a small choice: Run on.</p>
+  <p>It starts on your default machine. Pick another, and the discussion runs there.</p>
+  <h3>When it's worth it</h3>
+  <p>Do you need nodes? Not always. One computer that does everything is a fine start.</p>
+  <p>Add a node when you want Leaf awake while your PC sleeps, or when the power is at home and the server is small.</p>
+  <p>And add only machines you trust: your agents work on them.</p>
+  <h3>Close</h3>
+  <p>Your Leaf lives on the server. The work happens wherever you choose.</p>
+  <p>Open Nodes, and see what's already there.</p>
+  </div>
+</div>
