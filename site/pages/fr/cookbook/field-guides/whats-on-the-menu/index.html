@@ -1,0 +1,115 @@
+<!--page {"title": "Qu’y a-t-il au menu ? · Guide hors série RedLeaf", "description": "Un guide hors série RedLeaf : les modèles d’IA derrière Nova et comment en choisir un. Qui les fabrique, ce qu’il y a dedans, comment on les teste, où vont vos données, ce que vous payez, et les habitudes qui rendent n’importe quel modèle meilleur et moins cher.", "layout": "doc", "section": "cookbook", "slug": "field-guides/whats-on-the-menu"}-->
+<header class="cookbook-hero">
+  <p class="eyebrow">Guide hors série · 11:25 · en anglais</p>
+  <h1>Qu’y a-t-il au menu ?</h1>
+  <p class="doc-lede">Chaque fois que Nova vous répond, un modèle d’IA réfléchit derrière elle, et il y en a des dizaines au choix, à des prix très différents. Qui fabrique les modèles et lesquels tout le monde peut télécharger ; ce qu’il y a dedans, des tokens à la fenêtre de contexte ; comment on les teste, où vont vos données, ce que vous payez et ce que fait le harnais autour du modèle ; puis comment choisir, et les habitudes qui rendent n’importe quel modèle meilleur et moins cher.</p>
+</header>
+<div class="video-page">
+{{video:whats-on-the-menu}}
+</div>
+<div class="prose">
+  <div class="callout">{{icon:lightbulb}}<p><strong>Bon à savoir.</strong> Les chiffres de cette vidéo sont des données publiques de benchmarks et de prix, datant de décembre 2026, et elles évoluent vite. Les écrans de RedLeaf montrent de vraies fonctions, avec des chiffres illustratifs. Chiffres : Artificial Analysis, Terminal-Bench, NoLiMa, documentation des fournisseurs, décembre 2026.</p></div>
+  <h2>Transcription</h2>
+  <div class="transcript">
+  <h3>Introduction</h3>
+  <p>Bonjour, je suis Nova, l’assistante fournie avec RedLeaf.</p>
+  <p>Chaque fois que je vous réponds, c’est un modèle d’IA qui réfléchit derrière moi. Aujourd’hui, c’est Claude Opus 5.5, d’Anthropic. Demain, ce pourrait être un autre.</p>
+  <p>Parce qu’il y en a des dizaines au choix, à des prix très différents.</p>
+  <p>Voici pourquoi ce choix compte. Un test public donne les mêmes tâches à chaque modèle, et publie les scores, et les additions.</p>
+  <p>En haut, deux modèles avec presque le même score. L’un coûte quatre fois plus que l’autre.</p>
+  <p>Plus bas, les scores baissent, et les additions aussi.</p>
+  <p>Alors, lequel est le bon choix ? Ça dépend. À la fin de cette vidéo, vous saurez de quoi.</p>
+  <p>Aujourd’hui : comment choisir un modèle, et comment bien l’utiliser. Celle-ci va plus loin que d’habitude. Prenez un café.</p>
+  <p>Choisir un modèle, ce sont en fait quatre choix. Qui cuisine. Dans quelle cuisine. Comment vous payez. Et qui travaille en brigade autour du chef.</p>
+  <p>Commençons par les chefs.</p>
+  <h3>Qui cuisine</h3>
+  <p>Le modèle, c’est le chef. Celui qui réfléchit vraiment.</p>
+  <p>Quelques laboratoires font les chefs les plus forts. En décembre 2026, ce sont surtout OpenAI, Anthropic et Google.</p>
+  <p>Et ils vendent tous le même genre de carte : une famille, en trois ou quatre tailles.</p>
+  <p>En haut, le modèle phare. Le plus fort, et le plus cher. Astra chez OpenAI. Fable chez Anthropic.</p>
+  <p>Au milieu, les modèles de tous les jours. Sol, Opus, Sonnet. C’est là que se fait l’essentiel du vrai travail.</p>
+  <p>En bas, les petits. Terra et Luna, Haiku. Rapides et bon marché, pour les tâches simples.</p>
+  <p>Ensuite, chaque modèle a des niveaux d’effort. À faible effort, il répond vite. À effort maximal, il réfléchit bien plus longtemps.</p>
+  <p>Exemple : le même modèle a obtenu vingt-trois à faible effort, et cinquante-deux au maximum. Mais pour y arriver, il a écrit treize fois plus.</p>
+  <p>Et la carte ne reste jamais la même. OpenAI a sorti sept nouveaux modèles en cinq mois. Anthropic, quatre versions d’Opus.</p>
+  <p>Un modèle a été déprécié sept semaines à peine après son lancement.</p>
+  <p>Le nom d’un modèle, c’est donc un instant. Tout ce qu’on montre aujourd’hui aura bougé d’ici le printemps.</p>
+  <h3>Poids ouverts</h3>
+  <p>Il y a une autre façon de faire un chef : donner la recette.</p>
+  <p>Les modèles à poids ouverts peuvent être téléchargés, par n’importe qui. DeepSeek, Qwen, Kimi, Mistral, Gemma de Google, et même un d’OpenAI.</p>
+  <p>« Poids ouverts » ne veut pas toujours dire open source. Vous recevez le modèle entraîné et une licence, pas toujours la façon dont il a été fait.</p>
+  <p>Ils viennent en général sous deux formes : un énorme modèle phare, fait pour les centres de données, et des versions plus petites qui tiennent sur une seule carte graphique.</p>
+  <p>Tout le monde peut les faire tourner, donc beaucoup d’entreprises les servent, et cette concurrence les rend bon marché.</p>
+  <p>Le hic : aujourd’hui, le meilleur modèle ouvert est derrière le meilleur modèle fermé. Et cette année, l’écart s’est creusé.</p>
+  <h3>Dans la tête du chef</h3>
+  <p>Alors, qu’y a-t-il vraiment dans un chef ? Des mots, découpés en tokens.</p>
+  <p>Un token, c’est environ trois quarts de mot. Cent tokens, environ soixante-quinze mots. Tout se compte en tokens : ce qui entre, ce qui sort, et ce que vous payez.</p>
+  <p>Ensuite, les paramètres : les nombres que le modèle a appris. Plus de paramètres, plus de connaissances, plus de savoir-faire. Mais aussi plus de mémoire, et plus de coût.</p>
+  <p>Les plus grands modèles actuels en ont plus d’un billion. La plupart sont une équipe de spécialistes, un « mélange d’experts ».</p>
+  <p>Pour chaque token, seuls quelques experts travaillent. Les autres attendent.</p>
+  <p>C’est pour ça qu’ils sont rapides pour leur taille. Mais chaque expert doit être en mémoire, tout le temps.</p>
+  <p>En voici un petit, qu’on peut faire tourner chez soi. Vingt-six milliards de paramètres, quatre milliards actifs. Il faut quand même charger les vingt-six : environ quatorze gigaoctets, dans sa version la plus légère.</p>
+  <p>Cette version plus légère s’appelle la quantification : stocker chaque nombre avec moins de bits. Plus petit, plus rapide, un peu moins précis.</p>
+  <p>Et le plan de travail : la fenêtre de contexte, tout ce que le chef peut étaler devant lui à la fois.</p>
+  <p>Les étiquettes annoncent un million de tokens. C’est plusieurs romans.</p>
+  <p>Mais dans les tests publics, la plupart des modèles décrochent bien avant que le plan de travail soit plein.</p>
+  <p>En mettre plus sur la table, ce n’est pas mieux. Un plan de travail dégagé, si.</p>
+  <h3>Les concours</h3>
+  <p>Comment savoir qui est bon ? Les benchmarks. Des concours de cuisine.</p>
+  <p>Un benchmark, c’est un ensemble de vraies tâches, notées de la même façon pour chaque modèle. Dans un test de code, quatre-vingt-neuf tâches : retrouver du travail perdu dans l’historique du code et le remettre en place, ou monter un serveur qui publie chaque envoi sur un site web. Chacune vérifiée automatiquement.</p>
+  <p>Utile. Mais les concours vieillissent. Quand les chefs ont déjà vu les plats, les notes ne veulent plus dire grand-chose. Un test de code célèbre a été abandonné exactement pour cette raison.</p>
+  <p>Alors regardez des concours récents, proches de votre propre travail, et plus d’un.</p>
+  <p>Dans RedLeaf, quand vous choisissez un fournisseur et une qualité, le menu montre le classement public et le prix de chaque modèle, avec sa source.</p>
+  <h3>La cuisine</h3>
+  <p>Un chef a besoin d’une cuisine. Et c’est la cuisine qui décide où vont vos ingrédients.</p>
+  <p>Il y en a trois sortes. Le cloud du laboratoire lui-même. Une autre entreprise qui fait tourner le même modèle pour vous. Ou votre propre ordinateur.</p>
+  <p>Voici ce que la plupart des gens comprennent mal. Ce n’est pas l’endroit où un modèle a été fait qui décide qui voit vos données. C’est qui le fait tourner.</p>
+  <p>Un modèle ouvert, fait en Chine. Par l’application de son créateur, vos données sont stockées en Chine. Le même modèle, servi par un grand fournisseur cloud à Stockholm, ne revient jamais à son créateur. Sur votre propre matériel, il ne sort pas de la pièce.</p>
+  <p>Et ça marche dans les deux sens. Un laboratoire européen ne promet pas un traitement en Europe par défaut. C’est une option à part, plus chère.</p>
+  <p>Le même modèle peut même coûter deux fois plus cher dans une autre cuisine, ou être servi dans une version plus légère. Vérifiez qui cuisine.</p>
+  <p>Et la planète ? Une requête, c’est peu, mais ce n’est pas rien. Un modèle trop gros pour la tâche, ou qui réfléchit trop longtemps, c’est de là que vient le gaspillage.</p>
+  <p>Votre propre ordinateur n’est pas forcément plus vert non plus. Les grandes cuisines préparent beaucoup de commandes à la fois.</p>
+  <h3>L’addition</h3>
+  <p>Maintenant, l’addition. Trois façons de payer.</p>
+  <p>À la carte : une API. Vous payez chaque token, en entrée et en sortie.</p>
+  <p>Un menu : un abonnement. Un prix par mois, avec des limites qui se réinitialisent toutes les quelques heures et chaque semaine.</p>
+  <p>Et les plus grands chefs mangent vos limites plus vite. Sur une offre, le modèle phare vous donne environ dix-huit à cent cinquante messages par tranche de cinq heures. Le plus petit, trois cent cinquante à trois mille.</p>
+  <p>Ou vous cuisinez chez vous : un modèle local. Pas d’addition, mais il vous faut le matériel.</p>
+  <p>Voici le piège. Tout le monde compare le prix par token. Mais vous n’achetez pas des tokens. Vous achetez du travail fini.</p>
+  <p>Deux modèles de pointe, exactement le même prix par token, presque la même note. L’un coûte quatre fois plus cher par tâche, parce qu’il utilise six fois plus de tokens pour y arriver.</p>
+  <p>Et le modèle du milieu n’est pas toujours le moins cher. À effort maximal, l’un coûte autant par tâche que son grand frère, et obtient une note plus basse.</p>
+  <p>Même les laboratoires le disent : comparez le coût par tâche terminée, pas par token.</p>
+  <p>Maintenant, la plus grosse remise dont personne ne parle : le cache.</p>
+  <p>Un modèle ne se souvient de rien entre deux messages. Donc à chaque tour, toute la conversation est renvoyée.</p>
+  <p>Avec le cache, le fournisseur garde ce qu’il a déjà lu, et ne facture qu’une fraction pour le relire.</p>
+  <p>Exemple : cent mille tokens de contexte, envoyés vingt fois. Sans le cache, huit dollars. Avec, quatre-vingt-huit cents.</p>
+  <p>Mais le cache expire au bout de quelques minutes. Vous vous absentez, et le message suivant paie pour tout réécrire.</p>
+  <p>Ceux qui construisent ces outils traitent une baisse du taux de réussite du cache comme une panne.</p>
+  <p>Dans RedLeaf, l’onglet Usage montre ce qu’une session coûterait aux prix de l’API, et, avec un abonnement, quelle part de votre semaine elle a utilisée.</p>
+  <p>Et quand votre cache est sur le point d’expirer, la zone de saisie vous prévient, avant que ça vous coûte.</p>
+  <h3>La brigade</h3>
+  <p>Enfin, la brigade autour du chef : le harnais. Claude Code, Codex, OpenCode.</p>
+  <p>Il décide ce que le modèle lit, quels outils il peut utiliser, à quelle fréquence il vérifie son travail, et ce qu’il garde dans le cache.</p>
+  <p>Dans un test public, le même modèle a résolu la moitié des tâches avec un harnais, et environ un tiers avec un autre.</p>
+  <p>Le chef compte toujours le plus. Mais une bonne brigade en tire le meilleur, et gaspille moins de tokens pour y arriver.</p>
+  <p>Dans RedLeaf, vous regardez la brigade travailler, étape par étape. Et quand le plan de travail est presque plein, ou qu’une session a été compressée trop de fois, un badge le signale.</p>
+  <h3>Comment choisir</h3>
+  <p>Alors, comment choisir ?</p>
+  <p>Partez de la tâche, pas du classement.</p>
+  <p>Ensuite, votre contrainte absolue. Si les données doivent rester chez vous, c’est elle qui décide de la cuisine. Si le budget est serré, c’est elle qui décide de l’addition.</p>
+  <p>Prenez le plus petit chef et l’effort le plus bas qui font bien le travail, et montez seulement quand ils n’y arrivent pas.</p>
+  <p>Consultez des benchmarks publics récents, proches de votre travail, et comparez le coût par tâche.</p>
+  <p>Et revenez-y. Cette carte change chaque mois.</p>
+  <h3>Bien s’en servir</h3>
+  <p>Et une fois votre choix fait, quelques habitudes rendent n’importe quel modèle meilleur, et moins cher.</p>
+  <p>Une tâche, une session. Quand le travail change, repartez de zéro. Un plan de travail dégagé vaut mieux qu’un plan encombré.</p>
+  <p>Gardez au début ce qui ne change pas : les instructions, les fichiers, le brief. C’est ce que le cache peut réutiliser.</p>
+  <p>Dites ce que vous voulez, et à quoi ressemble le travail fini. Un exemple vaut un paragraphe.</p>
+  <p>Laissez-le vérifier son propre travail : lancer les tests, ouvrir la page, comparer avec le brief.</p>
+  <p>Si vous l’avez corrigé deux fois et que c’est encore faux, n’insistez pas. Recommencez, avec ce que vous avez appris.</p>
+  <p>Et quand vous voulez un deuxième avis, demandez à un relecteur neuf. Il n’a pas vu votre raisonnement, donc il repère ce que vous avez manqué tous les deux.</p>
+  <h3>Conclusion</h3>
+  <p>Dans RedLeaf, chaque agent garde son propre fournisseur et sa qualité. Et en cours de session, vous pouvez changer de modèle, d’effort, et même de harnais, sans perdre la conversation.</p>
+  <p>Alors la prochaine fois que vous lancez une discussion, jetez un œil au menu.</p>
+  </div>
+</div>

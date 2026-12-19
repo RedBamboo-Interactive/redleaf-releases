@@ -1,0 +1,115 @@
+<!--page {"title": "What’s on the menu? · RedLeaf Cookbook field guide", "description": "A RedLeaf Cookbook field guide: the AI models behind Nova and how to choose one. Who makes them, what’s inside, how they’re tested, where your data goes, what you pay, and the habits that make any model better and cheaper.", "layout": "doc", "section": "cookbook", "slug": "field-guides/whats-on-the-menu"}-->
+<header class="cookbook-hero">
+  <p class="eyebrow">Field guide · 11:25</p>
+  <h1>What’s on the menu?</h1>
+  <p class="doc-lede">Every time Nova answers you, an AI model does the thinking behind her, and there are dozens to choose from, at very different prices. Who makes the models and which ones anyone can download; what’s inside one, from tokens to the context window; how they’re tested, where your data goes, what you pay, and what the harness around the model does; then how to choose, and the habits that make any model better and cheaper.</p>
+</header>
+<div class="video-page">
+{{video:whats-on-the-menu}}
+</div>
+<div class="prose">
+  <div class="callout">{{icon:lightbulb}}<p><strong>Good to know.</strong> The figures in this video are public benchmark and price data as of December 2026, and they move fast. The RedLeaf screens show real features, with illustrative numbers. Figures: Artificial Analysis, Terminal-Bench, NoLiMa, provider docs, Dec 2026.</p></div>
+  <h2>Transcript</h2>
+  <div class="transcript">
+  <h3>Opening</h3>
+  <p>Hi, I'm Nova, the assistant that comes with RedLeaf.</p>
+  <p>Every time I answer you, an AI model does the thinking behind me. Today, it's Claude Opus 5.5, from Anthropic. Tomorrow, it could be another one.</p>
+  <p>Because there are dozens to choose from, at very different prices.</p>
+  <p>Here's why that choice matters. A public test gives the same set of tasks to every model, and publishes the scores, and the bills.</p>
+  <p>At the top, two models with almost the same score. One costs four times more than the other.</p>
+  <p>Further down, the scores drop, and so do the bills.</p>
+  <p>So which one is the right choice? It depends. By the end of this video, you'll know on what.</p>
+  <p>Today: how to choose a model, and how to use it well. This one goes deeper than usual. Get a coffee.</p>
+  <p>Picking a model is really four choices. Who cooks. Whose kitchen. How you pay. And who works the line around the cook.</p>
+  <p>Let's start with the cooks.</p>
+  <h3>Who's cooking</h3>
+  <p>The model is the chef. The one who actually thinks.</p>
+  <p>A few labs make the strongest chefs. In December 2026, that's mainly OpenAI, Anthropic and Google.</p>
+  <p>And they all sell the same kind of menu: one family, in three or four sizes.</p>
+  <p>At the top, the flagship. The strongest, and the most expensive. OpenAI's Astra. Anthropic's Fable.</p>
+  <p>In the middle, the everyday models. Sol, Opus, Sonnet. Most real work happens here.</p>
+  <p>At the bottom, the small ones. Terra and Luna, Haiku. Fast and cheap, for simple jobs.</p>
+  <p>Then each model has effort levels. Low effort answers fast. Max effort thinks much longer.</p>
+  <p>Example: the same model scored twenty-three at low effort, and fifty-two at max. But to get there, it wrote thirteen times more.</p>
+  <p>And the menu never stays still. OpenAI shipped seven new models in five months. Anthropic, four versions of Opus.</p>
+  <p>One model was deprecated just seven weeks after it launched.</p>
+  <p>So a model's name is a moment in time. Whatever we show today will have moved by spring.</p>
+  <h3>Open weights</h3>
+  <p>There's another way to make a chef: give away the recipe.</p>
+  <p>Open-weight models can be downloaded, by anyone. DeepSeek, Qwen, Kimi, Mistral, Google's Gemma, even an OpenAI one.</p>
+  <p>"Open weights" doesn't always mean open source. You get the trained model and a licence, not always how it was made.</p>
+  <p>They usually come in two shapes: a giant flagship, made for data centres, and smaller versions that fit on one graphics card.</p>
+  <p>Anyone can run them, so many companies serve them, and that competition makes them cheap.</p>
+  <p>The catch: today, the best open model is behind the best closed one. And this year, the gap grew.</p>
+  <h3>Inside the chef</h3>
+  <p>So what's actually inside a chef? Words, cut into tokens.</p>
+  <p>A token is about three quarters of a word. A hundred tokens, about seventy-five words. Everything is counted in tokens: what goes in, what comes out, and what you pay.</p>
+  <p>Then, parameters: the numbers the model learned. More parameters, more knowledge, more skill. But also more memory, and more cost.</p>
+  <p>The biggest models today have more than a trillion. Most of them are a team of specialists, a mixture of experts.</p>
+  <p>For each token, only a few experts work. The rest wait.</p>
+  <p>That's why they're fast for their size. But every expert has to be in memory, all the time.</p>
+  <p>Here's a small one you can run at home. Twenty-six billion parameters, four billion active. It still needs all twenty-six loaded: about fourteen gigabytes, in its lightest version.</p>
+  <p>That lighter version is called quantization: storing each number with fewer bits. Smaller, faster, a little less precise.</p>
+  <p>And the worktop: the context window, how much the chef can have laid out at once.</p>
+  <p>Labels say a million tokens. That's several novels.</p>
+  <p>But in public tests, most models lose their grip long before the worktop is full.</p>
+  <p>More on the table isn't better. A clean worktop is.</p>
+  <h3>Contests</h3>
+  <p>How do you know who's good? Benchmarks. Cooking contests.</p>
+  <p>A benchmark is a set of real tasks, scored the same way for every model. In one coding test, eighty-nine tasks: find work lost in a code history and put it back, or set up a server that publishes every upload to a website. Each one checked automatically.</p>
+  <p>Useful. But contests get old. When the chefs have already seen the dishes, scores stop meaning much. One famous coding test was dropped for exactly that reason.</p>
+  <p>So look at recent contests, close to your own work, and at more than one.</p>
+  <p>In RedLeaf, when you pick a provider and a quality, the menu shows each model's public ranking and price, with its source.</p>
+  <h3>The kitchen</h3>
+  <p>A chef needs a kitchen. And the kitchen decides where your ingredients go.</p>
+  <p>There are three kinds. The lab's own cloud. Another company that runs the same model for you. Or your own computer.</p>
+  <p>Here's the part most people get wrong. Where a model was made doesn't decide who sees your data. Who runs it does.</p>
+  <p>One open model, made in China. Through its maker's own app, your data is stored in China. The same model, run by a big cloud provider in Stockholm, never goes back to its maker. On your own hardware, it doesn't leave the room.</p>
+  <p>And it cuts both ways. A European lab doesn't promise European processing by default. That's a separate option, at a higher price.</p>
+  <p>The same model can even cost twice as much in a different kitchen, or be served in a lighter version. Check who's cooking.</p>
+  <p>And the planet? One prompt is small, but it isn't zero. A model too big for the job, or one that thinks too long, is where the waste comes from.</p>
+  <p>Your own computer isn't automatically greener either. Big kitchens cook many orders at once.</p>
+  <h3>The bill</h3>
+  <p>Now, the bill. Three ways to pay.</p>
+  <p>À la carte: an API. You pay for every token in and out.</p>
+  <p>A set menu: a subscription. One monthly price, with limits that reset every few hours and every week.</p>
+  <p>And bigger chefs eat your limits faster. On one plan, the flagship gives you about eighteen to a hundred and fifty messages per five hours. The smallest, three hundred and fifty to three thousand.</p>
+  <p>Or you cook at home: a local model. No bill, but you need the hardware.</p>
+  <p>Here's the trap. Everyone compares the price per token. But you don't buy tokens. You buy finished work.</p>
+  <p>Two top models, exactly the same price per token, almost the same score. One costs four times more per task, because it uses six times more tokens to get there.</p>
+  <p>And the middle model isn't always the cheap one. At max effort, one costs the same per task as its bigger sibling, and scores lower.</p>
+  <p>Even the labs say it: compare cost per finished task, not per token.</p>
+  <p>Now, the biggest discount nobody talks about: the cache.</p>
+  <p>A model remembers nothing between messages. So every turn, the whole conversation is sent again.</p>
+  <p>With caching, the provider keeps what it has already read, and charges a fraction to read it again.</p>
+  <p>Example: a hundred thousand tokens of context, sent twenty times. Without the cache, eight dollars. With it, eighty-eight cents.</p>
+  <p>But the cache expires after a few minutes. Step away, and the next message pays to write it all again.</p>
+  <p>The people who build these tools treat a falling cache hit rate like an outage.</p>
+  <p>In RedLeaf, the Usage tab shows what a session would cost at API prices, and on a subscription, how much of your week it used.</p>
+  <p>And when your cache is about to expire, the composer tells you, before it costs you.</p>
+  <h3>The brigade</h3>
+  <p>Last, the brigade around the chef: the harness. Claude Code, Codex, OpenCode.</p>
+  <p>It decides what the model reads, which tools it can use, how often it checks its work, and what it keeps in the cache.</p>
+  <p>In one public test, the same model solved half the tasks with one harness, and about a third with another.</p>
+  <p>The chef still matters most. But a good brigade gets the best out of them, and wastes fewer tokens doing it.</p>
+  <p>In RedLeaf, you watch the brigade work, step by step. And when the worktop is nearly full, or a session has been squeezed too many times, a badge says so.</p>
+  <h3>How to choose</h3>
+  <p>So, how do you choose?</p>
+  <p>Start from the job, not the leaderboard.</p>
+  <p>Then your hard limit. If the data must stay home, that decides the kitchen. If the budget is tight, that decides the bill.</p>
+  <p>Pick the smallest chef and the lowest effort that do the job well, and step up only when they don't.</p>
+  <p>Check recent public benchmarks close to your work, and compare cost per task.</p>
+  <p>And come back to it. This menu changes every month.</p>
+  <h3>Using it well</h3>
+  <p>And once you've chosen, a few habits make any model better, and cheaper.</p>
+  <p>One task, one session. When the job changes, start fresh. A clean worktop beats a crowded one.</p>
+  <p>Keep what doesn't change at the start: instructions, files, the brief. That's what the cache can reuse.</p>
+  <p>Say what you want, and what done looks like. An example is worth a paragraph.</p>
+  <p>Let it check its own work: run the tests, open the page, compare with the brief.</p>
+  <p>If you've corrected it twice and it's still wrong, don't push. Start again, with what you learned.</p>
+  <p>And when you want a second opinion, ask a fresh reviewer. It hasn't seen your reasoning, so it catches what you both missed.</p>
+  <h3>Close</h3>
+  <p>In RedLeaf, each agent keeps its own provider and quality. And mid-session, you can change the model, the effort, even the harness, without losing the conversation.</p>
+  <p>So next time you start a discussion, take a look at the menu.</p>
+  </div>
+</div>
